@@ -28,7 +28,7 @@ export const featuredProjects: Project[] = [
   {
     title: 'ARIA — AI Workspace',
     description: 'Adaptive Resource Intelligence Assistant — an AI agent workspace that executes business tasks on request: client emails, documents, reports, and analytics across company tools.',
-    image: '/images/ai-automation.png', imageAlt: 'ARIA AI workspace',
+    image: '/images/aria.png', imageAlt: 'ARIA AI workspace',
     tags: ['AI Agent', 'LLM', 'Claude API'],
     links: [{ label: 'Try it live', href: 'https://ai-agent-liart-six.vercel.app/' }],
   },
