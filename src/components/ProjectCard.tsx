@@ -1,0 +1,50 @@
+import Image from 'next/image';
+import type { Project } from '@/lib/data';
+
+export default function ProjectCard({ project }: { project: Project }) {
+  const flagship = project.flagship ?? false;
+
+  return (
+    <article className={flagship ? 'card card--flagship' : 'card'}>
+      <div className="card-media">
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          width={1200}
+          height={760}
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+      </div>
+      <div className="card-body">
+        {project.badges && (
+          <div className="chip-row">
+            {project.badges.map((badge, i) => (
+              <span key={badge} className={i === 0 ? 'chip chip--outline chip--accent' : 'chip chip--outline'}>
+                {badge}
+              </span>
+            ))}
+          </div>
+        )}
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        <div className="chip-row">
+          {project.tags.map((tag) => (
+            <span key={tag} className="chip">
+              {tag}
+            </span>
+          ))}
+        </div>
+        {project.links && (
+          <div className="card-links">
+            {project.links.map((link) => (
+              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
+        )}
+        {project.footnote && <span className="card-note">{project.footnote}</span>}
+      </div>
+    </article>
+  );
+}
