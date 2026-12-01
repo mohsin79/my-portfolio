@@ -12,7 +12,7 @@ export default function Projects() {
         </div>
         <div className="projects-grid">
           {featuredProjects.map((project) => (
-            <Reveal key={project.title} className={project.flagship ? 'grid-span-all' : ''}>
+            <Reveal key={project.title} className={project.flagship || project.highlight ? 'grid-span-all' : ''}>
               <ProjectCard project={project} />
             </Reveal>
           ))}

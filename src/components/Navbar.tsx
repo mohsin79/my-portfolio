@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 const NAV_LINKS = [
   { href: '#projects', label: 'Work' },
@@ -12,6 +13,8 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const to = (hash: string) => (pathname === '/' ? hash : `/${hash}`);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
@@ -25,7 +28,7 @@ export default function Navbar() {
   return (
     <>
       <nav className="nav">
-        <a href="#home" className="nav-logo" onClick={closeMenu}>
+        <a href={pathname === '/' ? '#home' : '/'} className="nav-logo" onClick={closeMenu}>
           MK<span>.</span>
         </a>
 
@@ -45,7 +48,7 @@ export default function Navbar() {
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={to(link.href)}
               className={link.cta ? 'nav-cta' : undefined}
             >
               {link.label}
@@ -81,7 +84,7 @@ export default function Navbar() {
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={to(link.href)}
               className={link.cta ? 'nav-drawer-cta' : 'nav-drawer-link'}
               onClick={closeMenu}
             >

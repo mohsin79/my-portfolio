@@ -3,10 +3,26 @@ export type Tag = string;
 export interface ProjectLink { label: string; href: string; }
 export interface Project {
   title: string; description: string; image: string; imageAlt: string;
-  tags: Tag[]; links?: ProjectLink[]; footnote?: string; flagship?: boolean; badges?: string[];
+  tags: Tag[]; links?: ProjectLink[]; footnote?: string; flagship?: boolean; highlight?: boolean; badges?: string[];
 }
 
 export const featuredProjects: Project[] = [
+  {
+    title: 'Bonita Village',
+    description:
+      'A bilingual English/Arabic property-community platform for a community sold in Saudi Arabia — a manager web app and an Expo app for residents, guards, technicians and cleaners, on one live data store. Explore the community in an orbitable 3D masterplan.',
+    image: '/images/bonita/masterplan.webp',
+    imageAlt:
+      '3D masterplan of Bonita Village with buildings, villas, roads, a pool, and panels for filters and units',
+    tags: ['React', 'Expo', 'three.js', 'Neon'],
+    links: [
+      { label: 'Case study', href: '/projects/bonita-village' },
+      { label: 'Live demo', href: 'https://bonita-village-poc.vercel.app' },
+    ],
+    highlight: true,
+    badges: ['FEATURED', 'WEB + iOS + ANDROID'],
+    footnote: 'Client proof of concept · Saudi Arabia',
+  },
   {
     title: 'Najednation — Luxury Saudi Fashion',
     description: "Ecommerce platform and iOS app for Saudi Arabia's Najed-heritage fashion brand. I lead the frontend architecture, reusable component system, API integration — and built the AI Fashion Assistant for conversational styling and product discovery.",
@@ -38,6 +54,20 @@ export const featuredProjects: Project[] = [
     image: '/images/ai-automation.png', imageAlt: 'AI automation pipeline',
     tags: ['n8n', 'Zapier', 'Anthropic API'],
     footnote: 'Internal — TM Technology',
+  },
+  {
+    title: 'Trylou',
+    description:
+      'AI virtual try-on for Pakistan. Upload a photo of yourself and any product photo — clothes, shoes, bags, jewellery and more — and see yourself wearing it in seconds. Pay per try-on in PKR, from Rs 99. Photos are not stored.',
+    image: '/images/trylou/hero.webp',
+    imageAlt:
+      'Trylou marketing site: Pehle try karo, phir buy karo, beside a phone showing a virtual try-on of a red outfit',
+    tags: ['Expo', 'Supabase', 'RevenueCat', 'AI'],
+    links: [
+      { label: 'Case study', href: '/projects/trylou' },
+      { label: 'Visit site', href: 'https://trylou.com' },
+    ],
+    footnote: 'Coming to iPhone and Android',
   },
 ];
 
