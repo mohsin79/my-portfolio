@@ -8,20 +8,17 @@ export interface Project {
 
 export const featuredProjects: Project[] = [
   {
-    title: 'Bonita Village',
+    title: 'Luxury Residential Community Platform',
     description:
-      'A bilingual English/Arabic property-community platform for a community sold in Saudi Arabia — a manager web app and an Expo app for residents, guards, technicians and cleaners, on one live data store. Explore the community in an orbitable 3D masterplan.',
-    image: '/images/bonita/masterplan.webp',
+      'A bilingual English/Arabic platform for a luxury villa community in Saudi Arabia — a manager web app and an Expo app for residents, guards, technicians and cleaners, on one live data store. Explore the community in an orbitable 3D masterplan.',
+    image: '/images/residential-community/masterplan.webp',
     imageAlt:
-      '3D masterplan of Bonita Village with buildings, villas, roads, a pool, and panels for filters and units',
+      '3D masterplan of a luxury villa community, with buildings, villas, roads, a pool, and panels for filters and units',
     tags: ['React', 'Expo', 'three.js', 'Neon'],
-    links: [
-      { label: 'Case study', href: '/projects/bonita-village' },
-      { label: 'Live demo', href: 'https://bonita-village-poc.vercel.app' },
-    ],
+    links: [{ label: 'Case study', href: '/projects/residential-community-platform' }],
     highlight: true,
     badges: ['FEATURED', 'WEB + iOS + ANDROID'],
-    footnote: 'Client proof of concept · Saudi Arabia',
+    footnote: 'Proof of concept · Saudi Arabia',
   },
   {
     title: 'Najednation — Luxury Saudi Fashion',
