@@ -117,9 +117,9 @@ export const experience = [
     ],
   },
   {
-    role: 'Software Engineer — Aim Solutions', period: '2020 — 2021 · Karachi, Pakistan', current: false,
+    role: 'Frontend Developer — Aim Solutions', period: 'Oct 2020 — Nov 2021 · Karachi, Pakistan', current: false,
     bullets: [
-      'Progressed from intern to Software Engineer building dynamic web interfaces with Angular, Vue and React.',
+      'Grew from intern to frontend developer building dynamic web interfaces with Angular, Vue and React.',
       'Shipped responsive components and performance improvements alongside senior engineers.',
     ],
   },

@@ -1,7 +1,7 @@
 import Reveal from './Reveal';
 
 const entries = [
-  { k: 'DEGREE', v: 'BSc Computer Science', d: 'Sir Syed University of Engineering & Technology, Karachi, Pakistan · 2016 — 2020' },
+  { k: 'DEGREE', v: 'BSc Computer Science', d: 'Sir Syed University of Engineering & Technology, Karachi, Pakistan · 2016 — 2019' },
   { k: 'CERTIFICATION', v: 'HackerRank React Certification', d: 'November 2022' },
   { k: 'LANGUAGES', v: 'English & Urdu', d: 'English — Proficient · Urdu — Native' },
 ];
