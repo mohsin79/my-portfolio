@@ -16,6 +16,9 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const drawerRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
   const to = (hash: string) => (pathname === '/' ? hash : `/${hash}`);
 
   useEffect(() => {
@@ -26,10 +29,28 @@ export default function Navbar() {
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
+  useEffect(() => {
     const drawer = drawerRef.current;
     if (!drawer) return;
-    if (isOpen) drawer.removeAttribute('inert');
-    else drawer.setAttribute('inert', '');
+    if (isOpen) {
+      drawer.removeAttribute('inert');
+      closeButtonRef.current?.focus();
+      wasOpenRef.current = true;
+    } else {
+      drawer.setAttribute('inert', '');
+      if (wasOpenRef.current) {
+        burgerRef.current?.focus();
+        wasOpenRef.current = false;
+      }
+    }
   }, [isOpen]);
 
   const closeMenu = () => setIsOpen(false);
@@ -43,11 +64,14 @@ export default function Navbar() {
         </a>
 
         <button
+          ref={burgerRef}
           type="button"
           className={`nav-burger${isOpen ? ' is-open' : ''}`}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
           aria-controls="nav-drawer"
+          aria-hidden={isOpen}
+          tabIndex={isOpen ? -1 : undefined}
           onClick={() => setIsOpen((open) => !open)}
         >
           <span />
@@ -90,6 +114,7 @@ export default function Navbar() {
         <div className="nav-drawer-head">
           <span className="nav-drawer-title">Menu</span>
           <button
+            ref={closeButtonRef}
             type="button"
             className="nav-drawer-close"
             aria-label="Close menu"
