@@ -1,0 +1,86 @@
+@import "tailwindcss" important;
+
+/*
+ * Draft routes only. The live homepage does not import this file.
+ * Theme tokens back the Magic UI / UI TripleD utilities (bg-background, text-muted-foreground).
+ */
+@theme {
+  --color-background: #f5f7fb;
+  --color-foreground: #0c1222;
+  --color-muted-foreground: #3e4c63;
+  --color-border: #dbe2ee;
+  --color-card: #ffffff;
+  --color-accent: #4338ca;
+  --color-primary: #111827;
+  --color-primary-foreground: #ffffff;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed, 3s) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed, 3s) * 2) infinite linear;
+  --animate-shine: shine var(--duration, 14s) infinite linear;
+  --animate-aurora: aurora 12s linear infinite;
+  --animate-shiny-text: shiny-text 4.5s infinite;
+  --animate-gradient: gradient 8s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
+  @keyframes shimmer-slide {
+    to { transform: translate(calc(100cqw - 100%), 0); }
+  }
+  @keyframes spin-around {
+    0% { transform: translateZ(0) rotate(0); }
+    15%, 35% { transform: translateZ(0) rotate(90deg); }
+    65%, 85% { transform: translateZ(0) rotate(270deg); }
+    100% { transform: translateZ(0) rotate(360deg); }
+  }
+  @keyframes shine {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    to { background-position: 0% 0%; }
+  }
+  @keyframes aurora {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes shiny-text {
+    0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; }
+    30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; }
+  }
+  @keyframes gradient {
+    to { background-position: var(--bg-size) 0; }
+  }
+}
+
+/* Live-site anchors are mint. Inherit by default; Tailwind utilities are important so text-white still wins. */
+.drafts-root a,
+.drafts-root a:hover {
+  color: inherit;
+}
+
+.drafts-root :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drafts-root .animate-marquee,
+  .drafts-root .animate-marquee-vertical,
+  .drafts-root .animate-shimmer-slide,
+  .drafts-root .animate-spin-around,
+  .drafts-root .animate-aurora,
+  .drafts-root .animate-shiny-text,
+  .drafts-root .animate-gradient,
+  .drafts-root .animate-shine,
+  .drafts-root .animate-pulse {
+    animation: none !important;
+  }
+}
