@@ -103,7 +103,7 @@ export const experience = [
   {
     role: 'Tech Lead — TM Technology', period: 'Feb 2025 — Present · Riyadh, Saudi Arabia', current: true,
     bullets: [
-      'Own architecture, standards and release readiness for AI-powered mobile, web, desktop & automation products.',
+      'Lead a team of 6, owning architecture, standards and release readiness for AI-powered mobile, web, desktop & automation products.',
       "Drive Najednation's ecommerce app & web platform, including the AI Fashion Assistant.",
       'Build company-wide AI agents and n8n/Zapier/Claude automations; mentor developers and run code reviews.',
     ],
@@ -111,7 +111,7 @@ export const experience = [
   {
     role: 'Senior Software Engineer / Technical Lead — Logiciel Services', period: 'Nov 2021 — Jan 2025 · Karachi, Pakistan', current: false,
     bullets: [
-      'Led delivery of a high-traffic web app and a risk-assessment product for options & stock trading.',
+      'Led a team of 8 engineers delivering a high-traffic web app and a risk-assessment product for options & stock trading.',
       'Architected React + Redux frontends with RESTful integrations; owned SDLC end to end.',
       'Mentored engineers, ran Agile ceremonies, and raised release quality with Cypress & unit testing.',
     ],
