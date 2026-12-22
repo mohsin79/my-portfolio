@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { contact } from '@/lib/data';
 
 const NAV_LINKS = [
   { href: '#projects', label: 'Work' },
@@ -14,6 +15,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const drawerRef = useRef<HTMLElement>(null);
   const to = (hash: string) => (pathname === '/' ? hash : `/${hash}`);
 
   useEffect(() => {
@@ -23,7 +25,15 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    if (!drawer) return;
+    if (isOpen) drawer.removeAttribute('inert');
+    else drawer.setAttribute('inert', '');
+  }, [isOpen]);
+
   const closeMenu = () => setIsOpen(false);
+  const closedTabIndex = isOpen ? undefined : -1;
 
   return (
     <>
@@ -37,6 +47,7 @@ export default function Navbar() {
           className={`nav-burger${isOpen ? ' is-open' : ''}`}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
+          aria-controls="nav-drawer"
           onClick={() => setIsOpen((open) => !open)}
         >
           <span />
@@ -54,6 +65,9 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <a href={contact.cv} className="nav-cv" download>
+            Download CV
+          </a>
         </div>
       </nav>
 
@@ -66,13 +80,20 @@ export default function Navbar() {
         />
       )}
 
-      <aside className={`nav-drawer${isOpen ? ' is-open' : ''}`} aria-hidden={!isOpen}>
+      <aside
+        id="nav-drawer"
+        ref={drawerRef}
+        className={`nav-drawer${isOpen ? ' is-open' : ''}`}
+        aria-hidden={!isOpen}
+        {...(!isOpen ? ({ inert: '' } as Record<string, string>) : {})}
+      >
         <div className="nav-drawer-head">
           <span className="nav-drawer-title">Menu</span>
           <button
             type="button"
             className="nav-drawer-close"
             aria-label="Close menu"
+            tabIndex={closedTabIndex}
             onClick={closeMenu}
           >
             <span />
@@ -86,11 +107,31 @@ export default function Navbar() {
               key={link.href}
               href={to(link.href)}
               className={link.cta ? 'nav-drawer-cta' : 'nav-drawer-link'}
+              tabIndex={closedTabIndex}
               onClick={closeMenu}
             >
               {link.label}
             </a>
           ))}
+          <a
+            href={contact.cv}
+            className="nav-drawer-link"
+            download
+            tabIndex={closedTabIndex}
+            onClick={closeMenu}
+          >
+            Download CV
+          </a>
+          <a
+            href={contact.github}
+            className="nav-drawer-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={closedTabIndex}
+            onClick={closeMenu}
+          >
+            GitHub
+          </a>
         </div>
       </aside>
     </>

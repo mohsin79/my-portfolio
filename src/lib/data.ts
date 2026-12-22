@@ -23,7 +23,7 @@ export const featuredProjects: Project[] = [
   {
     title: 'Najednation — Luxury Saudi Fashion',
     description: "Ecommerce platform and iOS app for Saudi Arabia's Najed-heritage fashion brand. I lead the frontend architecture, reusable component system, API integration — and built the AI Fashion Assistant for conversational styling and product discovery.",
-    image: '/images/najednation.png', imageAlt: 'Najednation app screens',
+    image: '/images/najednation.webp', imageAlt: 'Najednation app screens',
     tags: ['React', 'React Native', 'Claude API', 'AI Chatbot'],
     links: [
       { label: 'Visit site', href: 'https://najednation.com/home' },
@@ -34,37 +34,34 @@ export const featuredProjects: Project[] = [
   {
     title: 'Imran Fabrics',
     description: 'Ecommerce storefront for a fabrics brand — catalog, product discovery and responsive shopping experience built on a modern React stack.',
-    image: '/images/imranfabrics.png', imageAlt: 'Imran Fabrics website',
+    image: '/images/imranfabrics.webp', imageAlt: 'Imran Fabrics website',
     tags: ['React', 'Next.js', 'Ecommerce'],
     links: [{ label: 'Visit site', href: 'https://imranfabrics.com/' }],
   },
   {
     title: 'ARIA — AI Workspace',
     description: 'Adaptive Resource Intelligence Assistant — an AI agent workspace that executes business tasks on request: client emails, documents, reports, and analytics across company tools.',
-    image: '/images/aria.png', imageAlt: 'ARIA AI workspace',
+    image: '/images/aria.webp', imageAlt: 'ARIA AI workspace',
     tags: ['AI Agent', 'LLM', 'Claude API'],
     links: [{ label: 'Try it live', href: 'https://ai-agent-liart-six.vercel.app/' }],
   },
   {
     title: 'AI Business Automations',
     description: 'Lead qualification and client-onboarding pipelines: n8n and Zapier workflows powered by the Anthropic API — capturing inquiries, scoring leads against CRM data, and notifying sales instantly.',
-    image: '/images/ai-automation.png', imageAlt: 'AI automation pipeline',
+    image: '/images/ai-automation.webp', imageAlt: 'AI automation pipeline',
     tags: ['n8n', 'Zapier', 'Anthropic API'],
     footnote: 'Internal — TM Technology',
   },
   {
-    title: 'Trylou',
+    title: 'AI Virtual Try-On Platform',
     description:
-      'AI virtual try-on for Pakistan. Upload a photo of yourself and any product photo — clothes, shoes, bags, jewellery and more — and see yourself wearing it in seconds. Pay per try-on in PKR, from Rs 99. Photos are not stored.',
-    image: '/images/trylou/hero.webp',
+      'Independent AI fashion-tech product. Shoppers upload their photo and any product photo — clothing, footwear, bags, jewellery and more — and see themselves wearing it in seconds. Includes a cross-platform mobile app, AI try-on pipeline, in-app credit packs, and embeddable storefront plugins.',
+    image: '/images/ai-virtual-try-on/card.webp',
     imageAlt:
-      'Trylou marketing site: Pehle try karo, phir buy karo, beside a phone showing a virtual try-on of a red outfit',
-    tags: ['Expo', 'Supabase', 'RevenueCat', 'AI'],
-    links: [
-      { label: 'Case study', href: '/projects/trylou' },
-      { label: 'Visit site', href: 'https://trylou.com' },
-    ],
-    footnote: 'Coming to iPhone and Android',
+      'Abstract wireframe of an AI virtual try-on flow: a shopper photo, a product garment, and a phone showing the try-on result',
+    tags: ['React Native', 'Supabase', 'RevenueCat', 'AI'],
+    links: [{ label: 'Case study', href: '/projects/ai-virtual-try-on' }],
+    footnote: 'Independent product · iOS + Android + storefront plugins',
   },
 ];
 
@@ -72,25 +69,25 @@ export const moreProjects: Project[] = [
   {
     title: 'ERP Windows App',
     description: 'Enterprise desktop system covering inventory, finance, HR and operations — stable workflows and maintainable UI patterns for daily business use.',
-    image: '/images/proj-erp.png', imageAlt: 'ERP Windows application',
+    image: '/images/proj-erp.webp', imageAlt: 'ERP Windows application',
     tags: ['Windows', 'ERP', 'Dashboards'], footnote: 'Enterprise — TM Technology',
   },
   {
     title: 'Prison Management System',
     description: 'Role- and permission-driven Windows application for records, visitation, transfers and audited operational workflows.',
-    image: '/images/proj-prison.png', imageAlt: 'Prison management system',
+    image: '/images/proj-prison.webp', imageAlt: 'Prison management system',
     tags: ['Windows', 'Role-based access', 'Records'], footnote: 'Enterprise — TM Technology',
   },
   {
     title: 'Trading Risk Assessment',
     description: 'High-traffic React platform for options and stock trading risk — live exposure, thresholds and analysis for trading workflows.',
-    image: '/images/proj-trading.png', imageAlt: 'Trading risk assessment platform',
+    image: '/images/proj-trading.webp', imageAlt: 'Trading risk assessment platform',
     tags: ['React', 'Redux', 'Fintech'], footnote: 'Logiciel Services',
   },
   {
     title: 'Family Wellness Platform',
     description: 'Web and mobile wellness product — shared goals, activity tracking and family-oriented engagement at scale.',
-    image: '/images/proj-wellness.png', imageAlt: 'Family wellness platform',
+    image: '/images/proj-wellness.webp', imageAlt: 'Family wellness platform',
     tags: ['React', 'React Native', 'Wellness'], footnote: 'Web + Mobile',
   },
 ];
@@ -112,7 +109,7 @@ export const experience = [
     ],
   },
   {
-    role: 'Senior Software Engineer / Technical Lead — Logiciel Services', period: '2021 — Jan 2025 · Karachi, Pakistan', current: false,
+    role: 'Senior Software Engineer / Technical Lead — Logiciel Services', period: 'Nov 2021 — Jan 2025 · Karachi, Pakistan', current: false,
     bullets: [
       'Led delivery of a high-traffic web app and a risk-assessment product for options & stock trading.',
       'Architected React + Redux frontends with RESTful integrations; owned SDLC end to end.',
@@ -120,9 +117,9 @@ export const experience = [
     ],
   },
   {
-    role: 'Frontend Developer — Aim Solutions', period: '2020 — 2021 · Karachi, Pakistan', current: false,
+    role: 'Software Engineer — Aim Solutions', period: '2020 — 2021 · Karachi, Pakistan', current: false,
     bullets: [
-      'Grew from intern to frontend developer building dynamic UIs with Angular, Vue and React.',
+      'Progressed from intern to Software Engineer building dynamic web interfaces with Angular, Vue and React.',
       'Shipped responsive components and performance improvements alongside senior engineers.',
     ],
   },
@@ -144,4 +141,6 @@ export const typedRoles = ['think for themselves.', 'sell at scale.', 'ship on e
 export const contact = {
   email: 'mohsin97.mk97@gmail.com',
   linkedin: 'https://linkedin.com/in/mohsin97/',
+  github: 'https://github.com/mohsin79',
+  cv: '/cv.pdf',
 };

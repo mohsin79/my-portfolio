@@ -28,8 +28,19 @@ export default function Hero() {
             <a href="#projects" className="btn btn--primary">
               View my work ↓
             </a>
+            <a href={contact.cv} className="btn btn--ghost" download>
+              Download CV
+            </a>
             <a href={'mailto:' + contact.email} className="btn btn--ghost">
               Get in touch
+            </a>
+          </div>
+          <div className="hero-social">
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+            <a href={contact.github} target="_blank" rel="noopener noreferrer">
+              GitHub ↗
             </a>
           </div>
           <div className="hero-stats">
@@ -50,7 +61,14 @@ export default function Hero() {
         <div className="hero-photo">
           <div className="hero-photo-glow" />
           <div className="hero-photo-frame">
-            <Image src="/images/mohsin.png" alt="Mohsin Kamran" width={400} height={400} priority />
+            <Image
+              src="/images/mohsin.webp"
+              alt="Mohsin Kamran"
+              width={400}
+              height={400}
+              sizes="(max-width: 720px) 280px, 380px"
+              priority
+            />
             <div className="hero-float hero-float--tr">⚛ React · React Native</div>
             <div className="hero-float hero-float--bl">✳ Claude API · n8n</div>
           </div>

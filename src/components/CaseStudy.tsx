@@ -163,11 +163,13 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
                 </li>
               ))}
             </ul>
-            <div className="hero-actions">
-              {study.actions.map((action) => (
-                <ActionLink key={action.href} action={action} />
-              ))}
-            </div>
+            {study.actions.length > 0 && (
+              <div className="hero-actions">
+                {study.actions.map((action) => (
+                  <ActionLink key={action.href} action={action} />
+                ))}
+              </div>
+            )}
             <figure id={study.heroAnchor} className="case-hero-media">
               <Image
                 src={study.hero.src}
@@ -195,7 +197,9 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
           <div className="container">
             <div className="section-head">
               <div className="section-label">LINKS</div>
-              <h2 className="section-title">Open it</h2>
+              <h2 className="section-title">
+                {study.actions.some((action) => isExternal(action.href)) ? 'Open it' : 'More work'}
+              </h2>
             </div>
             <div className="hero-actions">
               {study.actions
