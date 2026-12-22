@@ -13,8 +13,14 @@ export default function Contact() {
           <a href={'mailto:' + contact.email} className="btn btn--primary">
             {contact.email}
           </a>
+          <a href={contact.cv} className="btn btn--ghost" download>
+            Download CV
+          </a>
           <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
             LinkedIn ↗
+          </a>
+          <a href={contact.github} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+            GitHub ↗
           </a>
         </div>
       </div>

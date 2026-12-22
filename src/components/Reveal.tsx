@@ -3,7 +3,16 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
 /** Wrapper that fades/slides its children in when scrolled into view. */
-export default function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
+export default function Reveal({
+  children,
+  className = '',
+  threshold = 0.12,
+}: {
+  children: ReactNode;
+  className?: string;
+  /** Share of the element that must be visible. Tall blocks need a smaller value. */
+  threshold?: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,11 +31,11 @@ export default function Reveal({ children, className = '' }: { children: ReactNo
           }
         });
       },
-      { threshold: 0.12 },
+      { threshold },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <div ref={ref} className={('reveal ' + className).trim()}>

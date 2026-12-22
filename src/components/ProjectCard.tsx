@@ -3,15 +3,21 @@ import type { Project } from '@/lib/data';
 
 export default function ProjectCard({ project }: { project: Project }) {
   const flagship = project.flagship ?? false;
+  const highlight = project.highlight ?? false;
+  const wide = flagship || highlight;
+  const articleClass = ['card', wide ? 'card--flagship' : '', highlight ? 'card--highlight' : '']
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <article className={flagship ? 'card card--flagship' : 'card'}>
+    <article className={articleClass}>
       <div className="card-media">
         <Image
           src={project.image}
           alt={project.imageAlt}
           width={1200}
           height={760}
+          sizes={wide ? '(max-width: 720px) 100vw, 560px' : '(max-width: 720px) 100vw, 400px'}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
       </div>
@@ -36,11 +42,19 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
         {project.links && (
           <div className="card-links">
-            {project.links.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.label} ↗
-              </a>
-            ))}
+            {project.links.map((link) => {
+              const external = /^https?:\/\//.test(link.href);
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {link.label}
+                  {!external && <span className="sr-only"> for {project.title}</span>} ↗
+                </a>
+              );
+            })}
           </div>
         )}
         {project.footnote && <span className="card-note">{project.footnote}</span>}
