@@ -41,9 +41,9 @@ export const featuredProjects: Project[] = [
   {
     title: 'ARIA — AI Workspace',
     description: 'Adaptive Resource Intelligence Assistant — an AI agent workspace that executes business tasks on request: client emails, documents, reports, and analytics across company tools.',
-    image: '/images/aria.webp', imageAlt: 'ARIA AI workspace',
+    image: '/images/aria.webp', imageAlt: 'ARIA sign-in screen with a Riyadh skyline and the ARIA workspace branding',
     tags: ['AI Agent', 'LLM', 'Claude API'],
-    links: [{ label: 'Try it live', href: 'https://ai-agent-liart-six.vercel.app/' }],
+    links: [{ label: 'Try it live', href: 'https://aria.tqamsa.com' }],
   },
   {
     title: 'AI Business Automations',
@@ -53,15 +53,18 @@ export const featuredProjects: Project[] = [
     footnote: 'Internal — TM Technology',
   },
   {
-    title: 'AI Virtual Try-On Platform',
+    title: 'Trylou',
     description:
-      'Independent AI fashion-tech product. Shoppers upload their photo and any product photo — clothing, footwear, bags, jewellery and more — and see themselves wearing it in seconds. Includes a cross-platform mobile app, AI try-on pipeline, in-app credit packs, and embeddable storefront plugins.',
-    image: '/images/ai-virtual-try-on/card.webp',
+      'AI virtual try-on for Pakistan. Upload a photo of yourself and any product photo — clothes, shoes, bags, jewellery and more — and see yourself wearing it in seconds. Pay per try-on in PKR, from Rs 99. Photos are not stored.',
+    image: '/images/trylou/hero.webp',
     imageAlt:
-      'Abstract wireframe of an AI virtual try-on flow: a shopper photo, a product garment, and a phone showing the try-on result',
-    tags: ['React Native', 'Supabase', 'RevenueCat', 'AI'],
-    links: [{ label: 'Case study', href: '/projects/ai-virtual-try-on' }],
-    footnote: 'Independent product · iOS + Android + storefront plugins',
+      'Trylou marketing site: Pehle try karo, phir buy karo, beside a phone showing a virtual try-on of a red outfit',
+    tags: ['Expo', 'Supabase', 'RevenueCat', 'AI'],
+    links: [
+      { label: 'Case study', href: '/projects/trylou' },
+      { label: 'Visit site', href: 'https://trylou.com' },
+    ],
+    footnote: 'Available on iPhone and Android',
   },
 ];
 
