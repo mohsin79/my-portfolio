@@ -41,7 +41,7 @@ export const featuredProjects: Project[] = [
   {
     title: 'ARIA — AI Workspace',
     description: 'Adaptive Resource Intelligence Assistant — an AI agent workspace that executes business tasks on request: client emails, documents, reports, and analytics across company tools.',
-    image: '/images/aria.webp', imageAlt: 'ARIA sign-in screen with a Riyadh skyline and the ARIA workspace branding',
+    image: '/images/aria.webp', imageAlt: 'ARIA dashboard with delivery, meetings, team activity and project health for TM Technology',
     tags: ['AI Agent', 'LLM', 'Claude API'],
     links: [{ label: 'Try it live', href: 'https://aria.tqamsa.com' }],
   },
